@@ -27,7 +27,7 @@
 <h3>Daten auf deinem Gerät</h3>
 <p>Einstellungen (z. B. Sprache, Design, Einheiten, angezeigte Tabs), dein lokales Profil und die Einstellungen für Erinnerungen speichert die App nur auf deinem Gerät. Sie werden beim Löschen der App entfernt.</p>
 <h3>Erinnerungen</h3>
-<p>Erinnerungen und die Mitteilung „Ergebnisse da“ plant dein iPhone selbst als lokale Mitteilungen. Es gibt keinen Push-Server; Apex sendet keine Gerätekennung an mich.</p>
+<p>Erinnerungen vor den Sessions plant dein iPhone selbst als lokale Mitteilungen, ohne Server. Ohne Konto gilt das auch für die Mitteilung „Ergebnisse da“; Apex sendet dann keine Gerätekennung an mich. Push-Mitteilungen mit Konto beschreibt Abschnitt 4.</p>
 <h3>Kalender und Fotos</h3>
 <p>Nur auf deinen Wunsch trägt die App Termine direkt in deinen Kalender ein. Für ein Profilbild wählst du ein einzelnes Foto aus; die App sieht nur dieses Foto. Ich erhalte keinen Zugriff auf deinen Kalender oder deine Mediathek.</p>
 <h3>Abruf von Renndaten und Inhalten</h3>
@@ -50,6 +50,7 @@
 <li>Chat-Nachrichten im Session-Chat, in Gruppen und in Privat-Chats; ob du privat erreichbar bist</li>
 <li>Tippgruppen, Einladungen, Tipps und Stände der Spielmünzen</li>
 <li>Meldungen, Blockierungen und Chat-Verwarnungen</li>
+<li>Push-Token deines Geräts, die gewählten Mitteilungsarten und die Mitteilungstexte in deiner Sprache (nur wenn du Mitteilungen erlaubst)</li>
 <li>Zeitpunkte dieser Vorgänge</li>
 </ul>
 <p>Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO (Bereitstellung der von dir genutzten Funktionen).</p>
@@ -57,6 +58,8 @@
 <p>Andere Nutzer sehen deinen Benutzernamen, deine Profilfarbe, dein Profilbild, deine Favoriten und deine Nachrichten in den Chats, an denen sie teilnehmen. Deine Tipps sehen die Mitglieder deiner Tippgruppen. Deine E-Mail-Adresse sieht niemand außer mir.</p>
 <h3>Anmeldung per E-Mail-Code</h3>
 <p>Zur Anmeldung schicke ich dir einen Einmal-Code per E-Mail. Den Versand übernimmt mein E-Mail-Anbieter IONOS SE (Montabaur, Deutschland) als Auftragsverarbeiter; dabei werden deine E-Mail-Adresse und der Inhalt der Nachricht verarbeitet.</p>
+<h3>Push-Mitteilungen</h3>
+<p>Mit Konto kann Apex dich über neue Nachrichten in Privat-Chats und Tippgruppen, über das Tippspiel (Einladungen, Watch-Partys, Coins nach der Auswertung) und über neue Ergebnisse informieren, auch wenn die App geschlossen ist. Dafür speichere ich nach deiner Erlaubnis in iOS einen Push-Token deines Geräts und die Arten, die du unter Mehr → Alarme eingeschaltet hast. Ausgeliefert werden die Mitteilungen über den Push-Dienst von Expo (650 Industries, Inc., USA) und den Apple Push Notification Service (Apple Inc.). Beide erhalten dabei den Push-Token und den Inhalt der Mitteilung, bei Chat-Nachrichten also den Namen der absendenden Person, gegebenenfalls den Gruppennamen und den Anfang der Nachricht. Für die Übermittlung in die USA gelten das EU-US Data Privacy Framework bzw. die EU-Standardvertragsklauseln. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO. Du kannst die Mitteilungen jederzeit in der App oder in den iPhone-Einstellungen ausschalten; beim Abmelden und beim Löschen des Kontos wird der Push-Token entfernt.</p>
 <h3>Speicherort</h3>
 <p>Konto, Profil, Chats und Tipps speichert Supabase (Supabase, Inc., USA) als Auftragsverarbeiter auf Servern in der EU (Irland). Für den Fall, dass Daten in die USA übermittelt werden, gelten die EU-Standardvertragsklauseln. Zu Betrieb und Sicherheit protokolliert Supabase Anfragen (u. a. IP-Adresse und Zeitpunkt) für kurze Zeit.</p>
 <h3>Moderation und Sicherheit</h3>
@@ -69,11 +72,12 @@
 <li>Gruppeneinladungen: nach 30 Tagen</li>
 <li>Meldungen: nach 180 Tagen</li>
 <li>Chat-Verwarnungen: nach Ende der folgenden Saison</li>
+<li>Push-Token: bis du dich auf dem Gerät abmeldest, alle Mitteilungsarten ausschaltest oder dein Konto löschst</li>
 <li>Alle übrigen Kontodaten: bis du dein Konto löschst</li>
 </ul>
 
 <h2>6. Konto löschen</h2>
-<p>In der App unter <b>Mehr → Konto → Konto löschen</b>. Dein Profil, Profilbild, deine Tipps, Chat-Nachrichten, Meldungen und Gruppenmitgliedschaften werden sofort gelöscht. Gruppen, die du gegründet hast, gehen an das am längsten beteiligte Mitglied über. Alternativ genügt eine E-Mail von der Adresse deines Kontos an mich.</p>
+<p>In der App unter <b>Mehr → Konto → Konto löschen</b>. Dein Profil, Profilbild, deine Tipps, Chat-Nachrichten, Meldungen, Gruppenmitgliedschaften und Push-Anmeldungen werden sofort gelöscht. Gruppen, die du gegründet hast, gehen an das am längsten beteiligte Mitglied über. Alternativ genügt eine E-Mail von der Adresse deines Kontos an mich.</p>
 
 <h2>7. Deine Rechte</h2>
 <p>Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und Widerspruch gegen Verarbeitungen nach Art. 6 Abs. 1 lit. f (Art. 21). Schreib mir dazu einfach eine E-Mail. Außerdem kannst du dich bei einer Datenschutz-Aufsichtsbehörde beschweren (Art. 77 DSGVO), zum Beispiel an deinem Wohnort.</p>
