@@ -20,7 +20,11 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -app
 .lang summary { list-style: none; cursor: pointer; padding: 6px 14px; border: 1px solid var(--border); border-radius: 999px; background: var(--card); font-size: 14px; font-weight: 700; }
 .lang summary::-webkit-details-marker { display: none; }
 .lang summary::after { content: " ▾"; color: var(--muted); }
-.lang div { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; padding: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 14px 36px var(--shadow); }
+.lang div { position: absolute; right: 0; top: calc(100% + 8px); min-width: 180px; padding: 6px; background: var(--card); border: 1px solid var(--border); border-radius: 16px; box-shadow: 0 14px 36px var(--shadow);
+  /* Menü aus dem Ursprung: wächst aus der Ecke unter dem Knopf */
+  transform-origin: top right; }
+.lang[open] div { animation: menu-in .24s cubic-bezier(.2, .9, .3, 1.25); }
+@keyframes menu-in { from { opacity: 0; transform: scale(.85); } }
 .lang a { display: block; padding: 8px 12px; border-radius: 10px; color: var(--text); text-decoration: none; font-size: 15px; }
 .lang a:hover { background: var(--alt); }
 .lang a[aria-current] { color: var(--accent); font-weight: 800; }
@@ -29,8 +33,17 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 16px/1.6 -app
 .tabs { display: flex; flex-wrap: wrap; gap: 4px; margin: 22px 0 18px; padding: 5px; background: var(--card); border: 1px solid var(--border); border-radius: 999px; width: fit-content; max-width: 100%; }
 .tabs a { padding: 7px 14px; border-radius: 999px; border: 1px solid transparent; color: var(--muted); text-decoration: none; font-size: 14px; font-weight: 700; }
 .tabs a:hover { color: var(--text); }
-.tabs a[aria-current] { background: var(--tint); border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); }
+.tabs a[aria-current] { background: var(--tint); border-color: color-mix(in srgb, var(--accent) 55%, transparent); color: var(--accent); view-transition-name: tab-pill; }
 @media (max-width: 480px) { .tabs { border-radius: 20px; } }
+
+/* Seitenwechsel wie in der App: Seiten blenden über, die Gold-Pille gleitet zum neuen Reiter (Browser ohne Unterstützung wechseln einfach) */
+@view-transition { navigation: auto; }
+::view-transition-group(tab-pill) { animation-duration: .38s; animation-timing-function: cubic-bezier(.2, .9, .3, 1.15); }
+::view-transition-old(root), ::view-transition-new(root) { animation-duration: .22s; }
+@media (prefers-reduced-motion: reduce) {
+  @view-transition { navigation: none; }
+  .lang[open] div { animation: none; }
+}
 
 h1 { margin: 6px 0 6px; font-size: 32px; line-height: 1.15; font-weight: 900; letter-spacing: -.3px; }
 .sub { margin: 0 0 18px; color: var(--muted); }
